@@ -452,7 +452,43 @@
       root.setProperty("--radius", theme.radius);
     }
 
-    const logoDomain = theme?.domain || LOGO_DOMAINS[brandKey];
+    // Future personalised links can carry a researched brand theme without
+    // needing a page redeploy: d=domain, a/a2=accents, bg/surface/ink/muted,
+    // f=font key, r=radius. Hex values are passed without the leading #.
+    const FONT_KEYS = {
+      inter: "Inter, system-ui, sans-serif",
+      nunito: "'Nunito Sans', Inter, sans-serif",
+      manrope: "Manrope, Inter, sans-serif",
+      archivo: "Archivo, Inter, sans-serif",
+      serif: "'Cormorant Garamond', Georgia, serif",
+      condensed: "'Barlow Condensed', Archivo, sans-serif"
+    };
+    const hexParam = (name) => {
+      const value = (params.get(name) || "").replace(/^#/, "");
+      return /^[0-9a-f]{6}$/i.test(value) ? `#${value}` : null;
+    };
+    const rootStyle = document.documentElement.style;
+    const themeOverrides = {
+      "--accent": hexParam("a"),
+      "--accent-2": hexParam("a2"),
+      "--accent-ink": hexParam("ai"),
+      "--bg": hexParam("bg"),
+      "--surface": hexParam("surface"),
+      "--ink": hexParam("ink"),
+      "--muted": hexParam("muted")
+    };
+    Object.entries(themeOverrides).forEach(([property, value]) => {
+      if (value) rootStyle.setProperty(property, value);
+    });
+    const font = FONT_KEYS[(params.get("f") || "").toLowerCase()];
+    if (font) {
+      rootStyle.setProperty("--font-display", font);
+      rootStyle.setProperty("--font-body", font);
+    }
+    const radius = params.get("r");
+    if (/^\d{1,2}px$/.test(radius || "")) rootStyle.setProperty("--radius", radius);
+
+    const logoDomain = clean(params.get("d"), "") || theme?.domain || LOGO_DOMAINS[brandKey];
     if (logoDomain) {
       const logoWrap = document.getElementById("brand-logo-wrap");
       const logo = document.getElementById("brand-logo");
