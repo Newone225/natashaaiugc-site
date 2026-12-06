@@ -1,1 +1,483 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Natasha AI UGC</title></head><body><h1>Coming soon</h1><p>Natasha AI UGC — placeholder page.</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Personalised AI UGC creative concepts by Natasha.">
+  <title>Natasha AI UGC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #6d4aff;
+      --accent-2: #ff7a59;
+      --accent-ink: #ffffff;
+      --bg: #f7f5ff;
+      --surface: #ffffff;
+      --ink: #171321;
+      --muted: #625b70;
+      --line: rgba(23, 19, 33, .12);
+      --font-display: Inter, system-ui, sans-serif;
+      --font-body: Inter, system-ui, sans-serif;
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 34rem),
+        radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 30rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: clamp(34px, 7vw, 84px) 0 56px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      width: 34px;
+      height: 1px;
+      background: var(--line);
+      content: "";
+    }
+
+    h1 {
+      max-width: 980px;
+      margin: 0 auto;
+      font-family: var(--font-display);
+      font-size: clamp(2.55rem, 7vw, 5.9rem);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: .98;
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .brand-name {
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      display: inline-grid;
+      width: .78em;
+      height: .78em;
+      margin-left: .08em;
+      padding: .08em;
+      place-items: center;
+      vertical-align: -.08em;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24%;
+      box-shadow: 0 12px 30px rgba(0,0,0,.10);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 3vw, 28px);
+      max-width: 760px;
+      margin: clamp(38px, 6vw, 64px) auto 0;
+    }
+
+    .video-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+      background:
+        linear-gradient(155deg, color-mix(in srgb, var(--accent) 88%, #000), color-mix(in srgb, var(--accent-2) 72%, #000));
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: var(--radius);
+      box-shadow: 0 28px 70px rgba(0,0,0,.18);
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .placeholder::before {
+      position: absolute;
+      inset: 18px;
+      border: 1px dashed rgba(255,255,255,.48);
+      border-radius: calc(var(--radius) - 10px);
+      content: "";
+    }
+
+    .play {
+      display: grid;
+      width: 72px;
+      height: 72px;
+      margin-bottom: 22px;
+      place-items: center;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 50%;
+      backdrop-filter: blur(10px);
+    }
+
+    .play::after {
+      margin-left: 5px;
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      border-left: 19px solid #fff;
+      content: "";
+    }
+
+    .placeholder strong {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.05;
+    }
+
+    .placeholder span {
+      position: relative;
+      max-width: 240px;
+      margin-top: 10px;
+      color: rgba(255,255,255,.82);
+      font-size: .95rem;
+      line-height: 1.45;
+    }
+
+    .copy {
+      max-width: 820px;
+      margin: clamp(34px, 6vw, 58px) auto 0;
+      padding: clamp(28px, 5vw, 52px);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 70px rgba(0,0,0,.08);
+    }
+
+    .copy p {
+      margin: 0 0 1.15em;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
+      line-height: 1.72;
+    }
+
+    .copy p:first-child {
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.12;
+    }
+
+    .copy p:last-of-type { margin-bottom: 0; }
+
+    .cta-wrap {
+      margin-top: 34px;
+      text-align: center;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+      padding: 0 30px;
+      background: var(--accent);
+      border-radius: 999px;
+      color: var(--accent-ink);
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 18px 38px color-mix(in srgb, var(--accent) 34%, transparent);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 44px color-mix(in srgb, var(--accent) 42%, transparent);
+    }
+
+    .cta-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    footer {
+      padding-top: 34px;
+      color: var(--muted);
+      font-size: .88rem;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      main { width: min(100% - 24px, 1120px); }
+      .videos { gap: 12px; }
+      .placeholder { padding: 18px; }
+      .placeholder::before { inset: 10px; }
+      .play { width: 54px; height: 54px; margin-bottom: 14px; }
+      .placeholder span { font-size: .82rem; }
+      .brand-name { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Natasha · Openly AI UGC Creator</p>
+
+    <h1>
+      Hi <span id="greeting-name">there</span> — imagine this built for
+      <span class="brand-name"><span id="brand-name">your brand</span><span class="brand-logo" id="brand-logo-wrap" hidden><img id="brand-logo" alt=""></span></span>
+    </h1>
+
+    <section class="videos" aria-label="Personalised video concepts">
+      <article class="video-card" data-video-slot="0"></article>
+      <article class="video-card" data-video-slot="1"></article>
+    </section>
+
+    <section class="copy" aria-label="About Natasha">
+      <p>Your best ad is already getting tired..... and your creators cannot produce variations fast enough to replace it.</p>
+      <p>So AI looks like the answer..... until cheap, inconsistent videos create another problem.</p>
+      <p>The face changes..... product details warp..... hooks fall flat..... and every weak creative spends money teaching you nothing while quietly making your brand look less trustworthy.</p>
+      <p>That is the real cost of using AI without expertise.</p>
+      <p>AI gives you a testing layer for finding winning angles before scaling them..... while real customers remain your proof.</p>
+      <p>That is where Natasha comes in, backed by 3+ years of marketing experience, including work as Head of Sales for an AI firm, brand and operations strategist for an escrow brand, and AI ad creative strategist for consumer brands.</p>
+      <p>Her creatives stay consistent..... product-accurate..... and built around strong hooks, clear angles, and structured testing, with Natasha presented openly as AI.</p>
+      <p>Staying stuck keeps tired ads running..... winners undiscovered..... and competitors learning faster.</p>
+
+      <div class="cta-wrap">
+        <a class="cta" id="email-button" href="mailto:natasha.aiugc@yahoo.com">Email Natasha directly</a>
+        <div class="cta-note">Or simply reply to the email that brought you here.</div>
+      </div>
+    </section>
+
+    <footer>Natasha — openly AI UGC creator</footer>
+  </main>
+
+  <script>
+    const CATEGORIES = {
+      "smart-home-security": "Smart home & security",
+      "appliances-kitchen": "Appliances & kitchen",
+      "phone-accessories-charging": "Phone accessories & charging",
+      "wearables-sleep": "Wearables & sleep tech",
+      "camera-creator-gear": "Camera & creator gear"
+    };
+
+    // Add the two finished video URLs for each category here when they are ready.
+    const VIDEO_SOURCES = {
+      "smart-home-security": ["", ""],
+      "appliances-kitchen": ["", ""],
+      "phone-accessories-charging": ["", ""],
+      "wearables-sleep": ["", ""],
+      "camera-creator-gear": ["", ""]
+    };
+
+    const BRAND_THEMES = {
+      "switchbot": {
+        domain: "switch-bot.com",
+        accent: "#e0393a",
+        accent2: "#f98f2c",
+        accentInk: "#ffffff",
+        bg: "#fff7f2",
+        surface: "#ffffff",
+        ink: "#25222e",
+        muted: "#625d6d",
+        display: "'Nunito Sans', Inter, sans-serif",
+        body: "'Nunito Sans', Inter, sans-serif",
+        radius: "30px"
+      },
+      "roborock": {
+        domain: "roborock.com",
+        accent: "#ea0029",
+        accent2: "#ff9faf",
+        accentInk: "#ffffff",
+        bg: "#fff5f6",
+        surface: "#ffffff",
+        ink: "#171717",
+        muted: "#666666",
+        display: "Manrope, Inter, sans-serif",
+        body: "Manrope, Inter, sans-serif",
+        radius: "24px"
+      },
+      "anker": {
+        domain: "anker.com",
+        accent: "#00a8e1",
+        accent2: "#00c1ff",
+        accentInk: "#04131b",
+        bg: "#effaff",
+        surface: "#ffffff",
+        ink: "#07131a",
+        muted: "#53636b",
+        display: "Archivo, Inter, sans-serif",
+        body: "Archivo, Inter, sans-serif",
+        radius: "22px"
+      },
+      "oura": {
+        domain: "ouraring.com",
+        accent: "#2a72de",
+        accent2: "#a2d3e8",
+        accentInk: "#ffffff",
+        bg: "#f7f1e8",
+        surface: "#fffefa",
+        ink: "#2d2a26",
+        muted: "#6b6259",
+        display: "'Cormorant Garamond', Georgia, serif",
+        body: "Inter, system-ui, sans-serif",
+        radius: "34px"
+      },
+      "peak design": {
+        domain: "peakdesign.com",
+        accent: "#cc2e39",
+        accent2: "#606562",
+        accentInk: "#ffffff",
+        bg: "#eef1f0",
+        surface: "#ffffff",
+        ink: "#1a211e",
+        muted: "#606562",
+        display: "'Barlow Condensed', Archivo, sans-serif",
+        body: "Inter, system-ui, sans-serif",
+        radius: "14px"
+      }
+    };
+
+    const LOGO_DOMAINS = {
+      "govee": "govee.com",
+      "nanoleaf": "nanoleaf.me",
+      "sensibo": "sensibo.com",
+      "meross": "meross.com",
+      "aqara": "aqara.com",
+      "eufy": "eufy.com",
+      "simplisafe": "simplisafe.com",
+      "ecobee": "ecobee.com",
+      "arlo": "arlo.com",
+      "dreo": "dreo.com",
+      "levoit": "levoit.com",
+      "cosori": "cosori.com",
+      "fellow": "fellowproducts.com",
+      "ember": "ember.com",
+      "dreame": "dreame.tech",
+      "ugreen": "ugreen.com",
+      "baseus": "baseus.com",
+      "nomad": "nomadgoods.com",
+      "casetify": "casetify.com",
+      "dbrand": "dbrand.com",
+      "spigen": "spigen.com",
+      "esr": "esrgear.com",
+      "shokz": "shokz.com",
+      "eight sleep": "eightsleep.com",
+      "moment": "shopmoment.com"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const clean = (value, fallback) => {
+      const text = (value || "").trim().slice(0, 80);
+      return text || fallback;
+    };
+
+    const greetingName = clean(params.get("n"), "there");
+    const brandName = clean(params.get("b"), "your brand");
+    const categorySlug = CATEGORIES[params.get("c")] ? params.get("c") : "smart-home-security";
+    const categoryName = CATEGORIES[categorySlug];
+    const brandKey = brandName.toLowerCase();
+    const theme = BRAND_THEMES[brandKey];
+
+    document.getElementById("greeting-name").textContent = greetingName;
+    document.getElementById("brand-name").textContent = brandName;
+    document.title = `Natasha AI UGC for ${brandName}`;
+
+    if (theme) {
+      const root = document.documentElement.style;
+      root.setProperty("--accent", theme.accent);
+      root.setProperty("--accent-2", theme.accent2);
+      root.setProperty("--accent-ink", theme.accentInk);
+      root.setProperty("--bg", theme.bg);
+      root.setProperty("--surface", theme.surface);
+      root.setProperty("--ink", theme.ink);
+      root.setProperty("--muted", theme.muted);
+      root.setProperty("--font-display", theme.display);
+      root.setProperty("--font-body", theme.body);
+      root.setProperty("--radius", theme.radius);
+    }
+
+    const logoDomain = theme?.domain || LOGO_DOMAINS[brandKey];
+    if (logoDomain) {
+      const logoWrap = document.getElementById("brand-logo-wrap");
+      const logo = document.getElementById("brand-logo");
+      logo.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(logoDomain)}&sz=128`;
+      logo.alt = `${brandName} logo`;
+      logo.addEventListener("load", () => { logoWrap.hidden = false; }, { once: true });
+      logo.addEventListener("error", () => { logoWrap.hidden = true; }, { once: true });
+    }
+
+    document.querySelectorAll("[data-video-slot]").forEach((card) => {
+      const index = Number(card.dataset.videoSlot);
+      const source = VIDEO_SOURCES[categorySlug]?.[index];
+
+      if (source) {
+        const video = document.createElement("video");
+        video.src = source;
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.setAttribute("aria-label", `${categoryName} video ${index + 1}`);
+        card.appendChild(video);
+        return;
+      }
+
+      card.innerHTML = `
+        <div class="placeholder">
+          <div class="play" aria-hidden="true"></div>
+          <strong>${categoryName}<br>Video ${index + 1}</strong>
+          <span>Placeholder — finished category video to be added here.</span>
+        </div>`;
+    });
+
+    const subject = encodeURIComponent(`Natasha AI UGC for ${brandName}`);
+    document.getElementById("email-button").href =
+      `mailto:natasha.aiugc@yahoo.com?subject=${subject}`;
+  </script>
+</body>
+</html>
