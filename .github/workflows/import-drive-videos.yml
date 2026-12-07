@@ -1,0 +1,42 @@
+name: Import category videos from Drive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install gdown
+        run: pip install gdown
+
+      - name: Download category videos from Drive
+        run: |
+          mkdir -p videos
+          gdown --fuzzy "https://drive.google.com/uc?id=1wucT-0ESPuSPp6ZW6Ve9-MDHRMu1SUqu" -O videos/smart-home-security-1.mp4
+          gdown --fuzzy "https://drive.google.com/uc?id=1D7cmrVfg_NUyLjL56BdEwt3_D8ZVKHE9" -O videos/smart-home-security-2.mp4
+          gdown --fuzzy "https://drive.google.com/uc?id=11HZbfWioxAWdtsoYPQNtFkQ7K0DUYAlL" -O videos/appliances-kitchen-1.mp4
+          ls -lh videos/
+
+      - name: Commit and push videos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/
+          if git diff --cached --quiet; then
+            echo "No video changes to commit."
+          else
+            git commit -m "Import category videos from Drive"
+            git push
+          fi
