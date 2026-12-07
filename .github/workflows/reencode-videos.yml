@@ -1,0 +1,44 @@
+name: Re-encode category videos to H.264
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reencode-videos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+
+      - name: Re-encode category videos to H.264
+        run: |
+          set -e
+          for f in videos/smart-home-security-1.mp4 videos/smart-home-security-2.mp4 videos/appliances-kitchen-1.mp4; do
+            tmp="${f%.mp4}.tmp.mp4"
+            ffmpeg -y -i "$f" -c:v libx264 -profile:v high -pix_fmt yuv420p -c:a aac -movflags +faststart "$tmp"
+            mv "$tmp" "$f"
+            echo "Re-encoded $f"
+          done
+          ls -lh videos/
+
+      - name: Commit and push re-encoded videos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/
+          if git diff --cached --quiet; then
+            echo "No video changes to commit."
+          else
+            git commit -m "Re-encode category videos to H.264"
+            git push
+          fi
