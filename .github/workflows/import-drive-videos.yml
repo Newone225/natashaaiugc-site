@@ -24,9 +24,9 @@ jobs:
       - name: Download category videos from Drive
         run: |
           mkdir -p videos
-          gdown --fuzzy "https://drive.google.com/uc?id=1wucT-0ESPuSPp6ZW6Ve9-MDHRMu1SUqu" -O videos/smart-home-security-1.mp4
-          gdown --fuzzy "https://drive.google.com/uc?id=1D7cmrVfg_NUyLjL56BdEwt3_D8ZVKHE9" -O videos/smart-home-security-2.mp4
-          gdown --fuzzy "https://drive.google.com/uc?id=11HZbfWioxAWdtsoYPQNtFkQ7K0DUYAlL" -O videos/appliances-kitchen-1.mp4
+          gdown 1wucT-0ESPuSPp6ZW6Ve9-MDHRMu1SUqu -O videos/smart-home-security-1.mp4
+          gdown 1D7cmrVfg_NUyLjL56BdEwt3_D8ZVKHE9 -O videos/smart-home-security-2.mp4
+          gdown 11HZbfWioxAWdtsoYPQNtFkQ7K0DUYAlL -O videos/appliances-kitchen-1.mp4
           ls -lh videos/
 
       - name: Commit and push videos
