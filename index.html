@@ -189,6 +189,23 @@
       line-height: 1.45;
     }
 
+    .category-heading {
+      max-width: 760px;
+      margin: clamp(40px, 6vw, 60px) auto 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    #video-sections .videos { margin-top: 16px; }
+    #video-sections section:first-child > .videos:first-child { margin-top: clamp(38px, 6vw, 64px); }
+
+    .videos.single {
+      grid-template-columns: minmax(0, 380px);
+      justify-content: center;
+    }
+
     .copy {
       max-width: 820px;
       margin: clamp(34px, 6vw, 58px) auto 0;
@@ -285,10 +302,7 @@
       <span class="brand-name"><span id="brand-name">your brand</span><span class="brand-logo" id="brand-logo-wrap" hidden><img id="brand-logo" alt=""></span></span>
     </h1>
 
-    <section class="videos" aria-label="Personalised video concepts">
-      <article class="video-card" data-video-slot="0"></article>
-      <article class="video-card" data-video-slot="1"></article>
-    </section>
+    <div id="video-sections" aria-label="Video concepts"></div>
 
     <section class="copy" aria-label="About Natasha">
       <p>Your best ad is already getting <span class="highlight">tired</span>..... and your creators cannot produce variations fast enough to replace it.</p>
@@ -321,7 +335,7 @@
     // Add the two finished video URLs for each category here when they are ready.
     const VIDEO_SOURCES = {
       "smart-home-security": ["videos/smart-home-security-1.mp4", "videos/smart-home-security-2.mp4"],
-      "appliances-kitchen": ["videos/appliances-kitchen-1.mp4", ""],
+      "appliances-kitchen": ["videos/appliances-kitchen-1.mp4", "videos/appliances-kitchen-2.mp4"],
       "phone-accessories-charging": ["", ""],
       "wearables-sleep": ["", ""],
       "camera-creator-gear": ["", ""]
@@ -500,39 +514,62 @@
       logo.addEventListener("error", () => { logoWrap.hidden = true; }, { once: true });
     }
 
-    document.querySelectorAll("[data-video-slot]").forEach((card) => {
-      const index = Number(card.dataset.videoSlot);
-      const source = VIDEO_SOURCES[categorySlug]?.[index];
+    // Only real videos are ever rendered. Empty slots produce nothing:
+    // no placeholder cards, no "video to be added" text, anywhere.
+    const videoSections = document.getElementById("video-sections");
 
-      if (source) {
-        if (source.startsWith("gdrive:")) {
-          const frame = document.createElement("iframe");
-          const fileId = source.slice("gdrive:".length);
-          frame.src = `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview`;
-          frame.title = `${categoryName} video ${index + 1}`;
-          frame.allow = "autoplay; encrypted-media; picture-in-picture";
-          frame.allowFullscreen = true;
-          card.appendChild(frame);
-          return;
-        }
+    const makeCard = (source, label) => {
+      const card = document.createElement("article");
+      card.className = "video-card";
 
-        const video = document.createElement("video");
-        video.src = source;
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = "metadata";
-        video.setAttribute("aria-label", `${categoryName} video ${index + 1}`);
-        card.appendChild(video);
-        return;
+      if (source.startsWith("gdrive:")) {
+        const frame = document.createElement("iframe");
+        const fileId = source.slice("gdrive:".length);
+        frame.src = `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview`;
+        frame.title = label;
+        frame.allow = "autoplay; encrypted-media; picture-in-picture";
+        frame.allowFullscreen = true;
+        card.appendChild(frame);
+        return card;
       }
 
-      card.innerHTML = `
-        <div class="placeholder">
-          <div class="play" aria-hidden="true"></div>
-          <strong>${categoryName}<br>Video ${index + 1}</strong>
-          <span>Placeholder — finished category video to be added here.</span>
-        </div>`;
-    });
+      const video = document.createElement("video");
+      video.src = source;
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.setAttribute("aria-label", label);
+      card.appendChild(video);
+      return card;
+    };
+
+    const renderCategory = (slug, showHeading) => {
+      const sources = (VIDEO_SOURCES[slug] || []).filter(Boolean);
+      if (!sources.length) return;
+
+      const section = document.createElement("section");
+      if (showHeading) {
+        const heading = document.createElement("h2");
+        heading.className = "category-heading";
+        heading.textContent = CATEGORIES[slug];
+        section.appendChild(heading);
+      }
+      const grid = document.createElement("div");
+      grid.className = sources.length === 1 ? "videos single" : "videos";
+      sources.forEach((source, i) => {
+        grid.appendChild(makeCard(source, `${CATEGORIES[slug]} video ${i + 1}`));
+      });
+      section.appendChild(grid);
+      videoSections.appendChild(section);
+    };
+
+    if (params.has("c")) {
+      // Personalised view: only that category's real videos.
+      renderCategory(categorySlug, false);
+    } else {
+      // Main/general view: every category that has real videos, sectioned.
+      Object.keys(CATEGORIES).forEach((slug) => renderCategory(slug, true));
+    }
 
     const subject = encodeURIComponent(`Natasha AI UGC for ${brandName}`);
     document.getElementById("email-button").href =
