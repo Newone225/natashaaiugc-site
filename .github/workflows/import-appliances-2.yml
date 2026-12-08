@@ -1,0 +1,26 @@
+name: Import appliances kitchen video 2 from Drive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download video from Google Drive
+        run: |
+          pip install gdown
+          mkdir -p videos
+          gdown 12thluAhiWFj5gfGi6vKmiMEqQWWpc5ZP -O videos/appliances-kitchen-2.mp4
+          ls -lh videos/appliances-kitchen-2.mp4
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/appliances-kitchen-2.mp4
+          git commit -m "Import appliances kitchen video 2 from Drive" || echo "Nothing to commit"
+          git push
